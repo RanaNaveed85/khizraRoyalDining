@@ -1,0 +1,8 @@
+{
+  "name": "Remix: Khizra Royal Dining",
+  "description": "Premium Lahori Fine Dining Royal Dining Experience Home.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

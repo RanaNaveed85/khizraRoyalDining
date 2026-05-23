@@ -1,0 +1,85 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+@import "tailwindcss";
+
+@variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Inter", sans-serif;
+  --color-gold-accent: #d4af37;
+  --color-gold-50: #fdfaf2;
+  --color-gold-100: #faf1d8;
+  --color-gold-200: #f3e0ac;
+  --color-gold-300: #e7ca7c;
+  --color-gold-400: #d8b04f;
+  --color-gold-500: #d4af37;
+  --color-gold-605: #a08123;
+  --color-gold-700: #7a6019;
+  --color-gold-800: #574311;
+  --color-gold-900: #3a2d0b;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    transition: background-color 0.4s ease, color 0.4s ease;
+  }
+  html.dark body {
+    background-color: #0f1411;
+    color: #e3eae5;
+  }
+  html.light body {
+    background-color: #FAF9F6;
+    color: #1c1917;
+  }
+}
+
+/* Glass effect utilities matching Sleek Interface specification with green highlights */
+.glass {
+  background: rgba(15, 20, 17, 0.4);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(16, 185, 129, 0.12);
+}
+
+.glass-gold {
+  background: rgba(212, 175, 55, 0.03);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(212, 175, 55, 0.15);
+}
+
+.glass-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-hover:hover {
+  background: rgba(16, 185, 129, 0.06);
+  border-color: #10b981;
+  transform: translateY(-4px);
+}
+
+/* Custom scrollbar to match the premium theme */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0f1411;
+}
+::-webkit-scrollbar-thumb {
+  background: #10b981;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #34d399;
+}
+
+/* Hide scrollbars for elegant carousel widgets */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
